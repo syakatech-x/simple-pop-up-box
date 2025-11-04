@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+        <title>Simple Pop up Box ~ syakatech-x</title>
+
+        <!-- styling css -->
+        <link rel="stylesheet" href="style.css" />
+
+        <!-- fontawesome link -->
+        <script
+            src="https://kit.fontawesome.com/acc5c6679e.js"
+            crossorigin="anonymous"
+        ></script>
+    </head>
+    <body>
+        <div class="container">
+            <button class="show-pop-up">Download</button>
+            <section>
+                <span class="overlay"></span>
+                <div class="popup-box">
+                    <i class="fa-regular fa-circle-check"></i>
+                    <h1>completed</h1>
+                    <p>Kamu sudah mendownload semua source code file</p>
+                    <div class="buttons">
+                        <button class="close">Tutup</button
+                        ><button class="open">Buka file</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <script>
+            const showBtn = document.querySelector(".show-pop-up"),
+                closeBtn = document.querySelector(".close"),
+                sectionEl = document.querySelector("section"),
+                overlayEl = document.querySelector(".overlay");
+
+            showBtn.addEventListener("click", () => {
+                sectionEl.classList.add("active");
+            });
+
+            closeBtn.addEventListener("click", () => {
+                sectionEl.classList.remove("active");
+            });
+
+            overlayEl.addEventListener("click", () => {
+                sectionEl.classList.remove("active");
+            });
+        </script>
+    </body>
+</html>
